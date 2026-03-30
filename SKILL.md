@@ -1,9 +1,9 @@
 ---
-name: project-daily
+name: project-daily-summary
 description: Use when the user wants a same-day Codex work summary grouped by project folder or repository, combining today's Codex sessions, extracted plans, completed items, commits, and uncommitted changes, or says 项目日报, 日报, 今日工作总结, 按项目总结今天, 总结今天所有 Codex 会话, 总结今天会话+提交+未提交改动.
 ---
 
-# project-daily
+# project-daily-summary
 
 Summarize today's Codex work by project. Use global Codex session transcripts as the primary evidence source, then enrich with git commits and uncommitted changes. Prioritize plans and final outcomes over process chatter.
 
@@ -204,14 +204,14 @@ Do not let SpecStory override Codex transcript evidence when they conflict.
 
 ### Step 10: Optional closeout appendix
 
-If the user also wants a **same-day all-repo closeout appendix** in addition to the daily summary, you may optionally invoke `closeout`.
+If the user also wants a **same-day all-repo closeout appendix** in addition to the daily summary, you may optionally invoke `worktree-closeout`.
 
 Use it only as an additive supplement:
 
-- `project-daily` remains the primary same-day, by-project report
-- `closeout` is optional and only for the appendix view
+- `project-daily-summary` remains the primary same-day, by-project report
+- `worktree-closeout` is optional and only for the appendix view
 - use this only for **same-day all-repo** closeout appendix scenarios
-- if the user wants a standalone closeout scan, or a repo-scoped closeout scan, use `closeout` directly instead of this skill
+- if the user wants a standalone closeout scan, or a repo-scoped closeout scan, use `worktree-closeout` directly instead of this skill
 - if the user did not ask for the appendix, skip this step
 
 When used, append the result as one extra appendix, for example:
@@ -257,7 +257,7 @@ Do not replace the main daily summary structure with the closeout appendix.
 
 ## 附录：Closeout / 未收口 Worktree / 分支收口状态（可选）
 - 仅当用户额外要求当天所有 repo 的 closeout / worktree / 分支收口状态时添加
-- 可附 `closeout` 的摘要、优先级、artifact 路径
+- 可附 `worktree-closeout` 的摘要、优先级、artifact 路径
 ```
 
 ## Writing Rules
@@ -301,5 +301,8 @@ If the user explicitly says not to save the report, skip file creation and retur
 - 总结今天所有 Codex 会话
 - 总结今天会话+提交+未提交改动
 - codex project daily summary
+
+
+
 
 

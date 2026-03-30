@@ -1,45 +1,32 @@
-# project-daily
+# project-daily-summary
 
-A skill for generating a same-day Codex work summary grouped by project.
+[![License](https://img.shields.io/github/license/leonsong09/project-daily-summary)](https://github.com/leonsong09/project-daily-summary/blob/main/LICENSE)
+[![Last Commit](https://img.shields.io/github/last-commit/leonsong09/project-daily-summary)](https://github.com/leonsong09/project-daily-summary/commits/main)
+[![Repo Size](https://img.shields.io/github/repo-size/leonsong09/project-daily-summary)](https://github.com/leonsong09/project-daily-summary)
 
-## What this skill does
+> 按项目汇总当天的 Codex 工作，整合同日会话、计划、完成事项、提交与未提交改动，输出高密度日报。
 
-`project-daily` combines multiple evidence sources into one daily report:
-- Codex session transcripts,
-- extracted goals and plans,
-- completed items,
-- git commits,
-- uncommitted changes.
+## 适用场景
 
-The output is organized by **project** and then by **major workstream**, not by raw session order.
+当用户想要：
+- 项目日报
+- 日报
+- 今日工作总结
+- 按项目总结今天
+- 总结今天所有 Codex 会话
+- 总结今天会话 + 提交 + 未提交改动
 
-## When to use
+## 不适用场景
 
-Use this skill when the user says things like:
-- “daily report”
-- “summarize today's Codex work”
-- “summarize all today's Codex sessions”
-- “项目日报”
-- “日报”
-- “今日工作总结”
-- “按项目总结今天”
+以下情况更适合其他 skill：
+- 当前单次会话收尾：`session-wrap`
+- 纯提交日报：`commit-daily-summary`
+- 调研/分析结论整理：`research-note-wrap`
+- worktree / branch 收口盘点：`worktree-closeout`
 
-## When not to use
+## 触发词
 
-This skill is **not** the best fit when the user wants:
-- only the current session wrap-up,
-- only a commit-based summary,
-- only a research note,
-- only branch/worktree closeout triage.
-
-## Trigger phrases
-
-English:
-- daily report
-- summarize today's Codex work
-- summarize today's sessions
-
-Chinese:
+中文：
 - 项目日报
 - 日报
 - 今日工作总结
@@ -47,40 +34,38 @@ Chinese:
 - 总结今天所有 Codex 会话
 - 总结今天会话+提交+未提交改动
 
-## Workflow
+English:
+- daily report
+- summarize today's Codex work
+- summarize today's sessions by project
 
-1. **Resolve the date**
-   - Default to today in local time.
+## 工作流
 
-2. **Load session evidence**
-   - Read same-day session transcripts first.
+1. 以本地当天日期为准确定时间范围。
+2. 读取当天 Codex session transcript，并映射到项目根目录。
+3. 以项目为主轴整合同主会话与子代理证据。
+4. 再补充 git 提交与未提交改动。
+5. 最终按“项目 -> 工作流/主题”输出，而不是按时间流水账输出。
+6. 若用户额外要求当天的收口附录，可追加调用 `worktree-closeout`。
 
-3. **Map sessions to projects**
-   - Group by repository or project root.
+## 安装
 
-4. **Extract structured signals**
-   - Goals, plans, completed items, verification, and major outcomes.
-
-5. **Enrich with git state**
-   - Add same-day commits and uncommitted changes when available.
-
-6. **Write the report**
-   - Organize by project and workstream.
-   - Avoid chronological noise.
-
-## Installation
-
-Copy the folder into your local skills directory.
-
-Common locations:
-
-- Codex: `~/.codex/skills/project-daily`
-- Agents-style setups: `~/.agents/skills/project-daily`
-
-## Repository structure
+将整个目录复制到本地技能目录，例如：
 
 ```text
-project-daily/
+~/.codex/skills/project-daily-summary
+```
+
+或：
+
+```text
+~/.agents/skills/project-daily-summary
+```
+
+## 仓库结构
+
+```text
+project-daily-summary/
   SKILL.md
   README.md
   LICENSE
@@ -88,38 +73,37 @@ project-daily/
   agents/
 ```
 
-## Configuration
+## 配置
 
-This public version intentionally avoids a hardcoded personal notes directory.
+公开版不硬编码任何私人日报目录。
 
-Recommended options:
-- define a daily-summary output directory in project `AGENTS.md`, or
-- ask the user for the save path when first used.
+推荐做法：
+- 在项目 `AGENTS.md` 中配置日报输出目录；或
+- 首次使用时询问输出路径。
 
-Suggested filename pattern:
+建议文件名格式：
 
 ```text
-YYYY-MM-DD-project-daily.md
+YYYY-MM-DD-project-daily-summary.md
 ```
 
-## Usage example
+## 用法示例
 
-### Example prompt
+### 示例输入
 
 ```text
 项目日报
 ```
 
-### Expected behavior
+### 预期行为
 
-The agent should:
-- gather same-day Codex evidence,
-- group work by project,
-- merge supporting subagent evidence into main workstreams,
-- add commit and unstaged summaries where available,
-- avoid a timeline-style dump.
+- 读取当天 session 证据
+- 按项目归组
+- 提炼目标、计划、完成事项
+- 追加提交与未提交改动
+- 避免冗长过程复述
 
-## Output example
+## 输出示例
 
 ```markdown
 ## 今日项目日报
@@ -134,11 +118,11 @@ The agent should:
 - ...
 ```
 
-## Limitations
+## 限制
 
-- It depends on same-day session transcripts being available.
-- It cannot fabricate missing session, git, or verification evidence.
-- It is broader than a single-session wrap-up and narrower than a long-term historical report.
+- 依赖同日 Codex transcript 是否可用。
+- 不会伪造缺失的 session、git 或验证信息。
+- 它适合“同日按项目汇总”，不适合长期历史分析。
 
 ## License
 
