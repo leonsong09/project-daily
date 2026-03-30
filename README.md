@@ -1,5 +1,9 @@
 # project-daily-summary
 
+<p align="center">
+    <a href="https://linux.do" alt="LINUX DO"><img src="https://shorturl.at/ggSqS" /></a>
+</p>
+
 [![License](https://img.shields.io/github/license/leonsong09/project-daily-summary)](https://github.com/leonsong09/project-daily-summary/blob/main/LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/leonsong09/project-daily-summary)](https://github.com/leonsong09/project-daily-summary/commits/main)
 [![Repo Size](https://img.shields.io/github/repo-size/leonsong09/project-daily-summary)](https://github.com/leonsong09/project-daily-summary)
@@ -127,3 +131,5 @@ YYYY-MM-DD-project-daily-summary.md
 ## License
 
 MIT
+
+
